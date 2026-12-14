@@ -1,0 +1,17 @@
+case=accept result=ACCEPT credential valid=True
+case=expired expiration=500 now=1000 result=REJECT expired-credential
+case=unauthorized-accept result=REJECT unauthorized-accept
+case=issuer-delete result=ACCEPT delete
+case=unauthorized-delete result=REJECT unauthorized-delete
+case=self-issued result=ACCEPT self-accepted
+case=shrunk-manifest missing=['report.md'] result=ABORT before-regeneration
+case=manifest-tamper recorded=63fad691fa84485477879072745c4b36106ad2d80659a386b11984a1cbed4c10 actual=0c30278ebb916a330468139bda4b1bdf1aeff35a7e12876e6c2131e9739fbda3 result=ABORT before-regeneration
+result case=accept final=ACCEPT credential expected=ACCEPT credential
+result case=expired final=REJECT expired-credential expected=REJECT expired-credential
+result case=issuer-delete final=ACCEPT delete expected=ACCEPT delete
+result case=manifest-tamper final=ABORT before-regeneration expected=ABORT before-regeneration
+result case=self-issued final=ACCEPT self-accepted expected=ACCEPT self-accepted
+result case=shrunk-manifest final=ABORT before-regeneration expected=ABORT before-regeneration
+result case=unauthorized-accept final=REJECT unauthorized-accept expected=REJECT unauthorized-accept
+result case=unauthorized-delete final=REJECT unauthorized-delete expected=REJECT unauthorized-delete
+harness=PASS
