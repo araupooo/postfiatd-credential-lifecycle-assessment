@@ -1,17 +1,49 @@
-case=accept result=ACCEPT credential valid=True
-case=expired expiration=500 now=1000 result=REJECT expired-credential
-case=unauthorized-accept result=REJECT unauthorized-accept
-case=issuer-delete result=ACCEPT delete
-case=unauthorized-delete result=REJECT unauthorized-delete
-case=self-issued result=ACCEPT self-accepted
+case=create result=ACCEPT credential-created
+case=create-duplicate result=REJECT tecDUPLICATE
+case=accept result=ACCEPT credential-accepted
+case=accept-duplicate result=REJECT tecDUPLICATE
+case=delete-by-issuer result=ACCEPT credential-deleted
+case=delete-missing result=REJECT tecNO_ENTRY
+case=create-self result=REJECT temMALFORMED-self
+case=create-empty-type result=REJECT temMALFORMED-type
+case=create-long-uri result=REJECT temMALFORMED-uri
+case=create-no-target result=REJECT tecNO_TARGET
+case=create-expired result=REJECT tecEXPIRED
+case=create-insufficient-reserve result=REJECT tecINSUFFICIENT_RESERVE
+case=accept-expired-deletes result=REJECT tecEXPIRED
+case=accept-missing result=REJECT tecNO_ENTRY
+case=accept-no-issuer result=REJECT tecNO_ISSUER
+case=delete-by-subject result=ACCEPT credential-deleted
+case=delete-third-party-unexpired result=REJECT tecNO_PERMISSION
+case=delete-third-party-expired result=ACCEPT credential-deleted
+case=recreate-after-expiry result=ACCEPT credential-created
+case=amendment-gating-modelled result=ACCEPT featureCredentials-modelled
+case=account-deletion-interaction-modelled result=ACCEPT credential-owner-cleanup-modelled
+case=resource-exhaustion-10000-credentials result=ACCEPT credentials=10000
 case=shrunk-manifest missing=['report.md'] result=ABORT before-regeneration
-case=manifest-tamper recorded=63fad691fa84485477879072745c4b36106ad2d80659a386b11984a1cbed4c10 actual=0c30278ebb916a330468139bda4b1bdf1aeff35a7e12876e6c2131e9739fbda3 result=ABORT before-regeneration
-result case=accept final=ACCEPT credential expected=ACCEPT credential
-result case=expired final=REJECT expired-credential expected=REJECT expired-credential
-result case=issuer-delete final=ACCEPT delete expected=ACCEPT delete
-result case=manifest-tamper final=ABORT before-regeneration expected=ABORT before-regeneration
-result case=self-issued final=ACCEPT self-accepted expected=ACCEPT self-accepted
-result case=shrunk-manifest final=ABORT before-regeneration expected=ABORT before-regeneration
-result case=unauthorized-accept final=REJECT unauthorized-accept expected=REJECT unauthorized-accept
-result case=unauthorized-delete final=REJECT unauthorized-delete expected=REJECT unauthorized-delete
+case=manifest-tamper recorded=13ac035cda09839fbca2b60abeed3dbe3bc10eade7a562a0a75a56b55268b1c6 actual=8c29b779987f64f5c494777bb4c2a6e1144291bcc3904462ef181ef31f49a74b result=ABORT before-regeneration
+result case=accept final=ACCEPT credential-accepted
+result case=accept-duplicate final=REJECT tecDUPLICATE
+result case=accept-expired-deletes final=REJECT tecEXPIRED
+result case=accept-missing final=REJECT tecNO_ENTRY
+result case=accept-no-issuer final=REJECT tecNO_ISSUER
+result case=account-deletion-interaction-modelled final=ACCEPT credential-owner-cleanup-modelled
+result case=amendment-gating-modelled final=ACCEPT featureCredentials-modelled
+result case=create final=ACCEPT credential-created
+result case=create-duplicate final=REJECT tecDUPLICATE
+result case=create-empty-type final=REJECT temMALFORMED-type
+result case=create-expired final=REJECT tecEXPIRED
+result case=create-insufficient-reserve final=REJECT tecINSUFFICIENT_RESERVE
+result case=create-long-uri final=REJECT temMALFORMED-uri
+result case=create-no-target final=REJECT tecNO_TARGET
+result case=create-self final=REJECT temMALFORMED-self
+result case=delete-by-issuer final=ACCEPT credential-deleted
+result case=delete-by-subject final=ACCEPT credential-deleted
+result case=delete-missing final=REJECT tecNO_ENTRY
+result case=delete-third-party-expired final=ACCEPT credential-deleted
+result case=delete-third-party-unexpired final=REJECT tecNO_PERMISSION
+result case=manifest-tamper final=ABORT before-regeneration
+result case=recreate-after-expiry final=ACCEPT credential-created
+result case=resource-exhaustion-10000-credentials final=ACCEPT credentials=10000
+result case=shrunk-manifest final=ABORT before-regeneration
 harness=PASS
